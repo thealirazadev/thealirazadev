@@ -13,7 +13,8 @@
 
 I am a Senior AI Engineer with 6+ years in production software. I build LLM systems for production: voice agents that answer real phone calls (LiveKit, Gemini Live, Twilio SIP), multi-agent pipelines, RAG with cited answers, multi-provider LLM APIs, and workflows with human review of model output. I treat the model as one part of a reliable system, with schema-validated LLM output, cost tracking, and eval suites in CI.
 
-- AI open source: [shopwright](https://github.com/thealirazadev/shopwright) (Claude support agent for Shopify stores), [llm-gateway](https://github.com/thealirazadev/llm-gateway) (multi-provider failover, race-safe budgets, cost tracking), [mcp-store-tools](https://github.com/thealirazadev/mcp-store-tools) (MCP server for Shopify), [rag-eval-bench](https://github.com/thealirazadev/rag-eval-bench) (retrieval benchmarking), [agent-trace-viewer](https://github.com/thealirazadev/agent-trace-viewer) (agent trace reports), [evalkit](https://github.com/thealirazadev/evalkit) (prompt and agent regression testing), [ticket-triage](https://github.com/thealirazadev/ticket-triage) (LLM triage with an eval harness), [askdocs](https://github.com/thealirazadev/askdocs) (RAG with citations), [stakelens](https://github.com/thealirazadev/stakelens) (Claude tool-use assistant over indexed on-chain data).
+- Newest AI open source: [agent-runtime](https://github.com/thealirazadev/agent-runtime) (crash-safe tool-calling agent loop with approvals and budgets), [extractly](https://github.com/thealirazadev/extractly) (LLM extraction where every value is checked against its source quote), [injection-bench](https://github.com/thealirazadev/injection-bench) (measures prompt injection through tool output and what each defense costs), [llm-batch](https://github.com/thealirazadev/llm-batch) (resumable OpenAI and Anthropic batch jobs at half price), [llm-gateway](https://github.com/thealirazadev/llm-gateway) (multi-provider failover, race-safe budgets, cost tracking).
+- More AI open source: [shopwright](https://github.com/thealirazadev/shopwright) (Claude support agent for Shopify stores), [mcp-store-tools](https://github.com/thealirazadev/mcp-store-tools) (MCP server for Shopify), [rag-eval-bench](https://github.com/thealirazadev/rag-eval-bench) (retrieval benchmarking), [agent-trace-viewer](https://github.com/thealirazadev/agent-trace-viewer) (agent trace reports), [evalkit](https://github.com/thealirazadev/evalkit) (prompt and agent regression testing), [ticket-triage](https://github.com/thealirazadev/ticket-triage) (LLM triage with an eval harness), [askdocs](https://github.com/thealirazadev/askdocs) (RAG with citations), [stakelens](https://github.com/thealirazadev/stakelens) (Claude tool-use assistant over indexed on-chain data).
 - Stack: Python, FastAPI, LangGraph, LiveKit Agents, Claude, OpenAI, Gemini, MCP, PostgreSQL, pgvector, ChromaDB, Redis, Docker.
 - Background: 4+ years of backend and full-stack work (Laravel, WordPress, Shopify) for clients in the US, UK and EU.
 - Author and maintainer of open source projects across AI, Laravel, WordPress, Shopify, and Next.js.
@@ -27,14 +28,31 @@ I am a Senior AI Engineer with 6+ years in production software. I build LLM syst
 
 ### AI engineering
 
-**[shopwright](https://github.com/thealirazadev/shopwright)** &nbsp;&#183;&nbsp; *Python, FastAPI, Claude, pgvector*  
-AI support agent for Shopify stores: hybrid RAG with citations, tool use with customer verification,
-refunds and cancellations only as proposals a merchant approves, Postgres row-level security per
-store, an eval suite in CI, an embeddable widget, and a merchant dashboard.
+**[agent-runtime](https://github.com/thealirazadev/agent-runtime)** &nbsp;&#183;&nbsp; *Python*  
+Tool-calling agent loop that survives crashes, waits for a person before risky calls, and stops
+when it runs over budget. Every model reply and tool call is an event in a log, so any run resumes
+exactly where it stopped and side-effecting tools never run twice.
+
+**[extractly](https://github.com/thealirazadev/extractly)** &nbsp;&#183;&nbsp; *Python*  
+Structured extraction from documents where every value comes with the quote it was read from and
+every quote is checked against the document, with field-by-field evals on labelled examples.
+
+**[injection-bench](https://github.com/thealirazadev/injection-bench)** &nbsp;&#183;&nbsp; *Python*  
+Measures how often a prompt injection hidden in tool output hijacks a tool-calling agent, and what
+each defense costs in tasks the agent still finishes, with a confidence interval on each attack rate.
+
+**[llm-batch](https://github.com/thealirazadev/llm-batch)** &nbsp;&#183;&nbsp; *Python*  
+Runs a JSONL file of requests through the OpenAI or Anthropic batch API at half the price of live
+calls. Resumable from one SQLite file, retries only what is worth retrying, and never pays twice.
 
 **[llm-gateway](https://github.com/thealirazadev/llm-gateway)** &nbsp;&#183;&nbsp; *Python, FastAPI*  
 OpenAI-compatible gateway in front of OpenAI, Anthropic, and Gemini, with priority failover that
 never double-bills and per-key budgets that hold under concurrent traffic.
+
+**[shopwright](https://github.com/thealirazadev/shopwright)** &nbsp;&#183;&nbsp; *Python, FastAPI, Claude, pgvector*  
+AI support agent for Shopify stores: hybrid RAG with citations, tool use with customer verification,
+refunds and cancellations only as proposals a merchant approves, Postgres row-level security per
+store, an eval suite in CI, an embeddable widget, and a merchant dashboard.
 
 **[stakelens](https://github.com/thealirazadev/stakelens)** &nbsp;&#183;&nbsp; *Python, FastAPI, Solidity*  
 Reorg-safe staking indexer with a Claude assistant that answers only through five read-only tools,
